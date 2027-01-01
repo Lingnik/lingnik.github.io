@@ -82,7 +82,7 @@ dl{margin:0;font-size:16px;line-height:1.4}dt{color:var(--soft);font-size:14px;m
 details{font:500 15px/1.5 var(--ui);margin-top:10px}summary{cursor:pointer;padding:10px 0;color:var(--soft)}details table{border-collapse:collapse;font-variant-numeric:tabular-nums}details td,details th{padding:4px 18px 4px 0;text-align:right;border-top:1px solid var(--line)}details th:first-child,details td:first-child{text-align:left}
 /* Layout: even paragraph gaps, and no space for emptied captions or footer */
 main>p,main>p.open{margin-bottom:1.65em}.two h3{font-size:18px}
-body:not(.editing) figcaption:not(:has(.ed:not(:empty))){display:none}body:not(.editing) footer:not(:has(p:not(:empty))){display:none}
+body:not(.editing) figcaption:not(:has(.ed:not(:empty))){display:none}
 .dot,.steam{display:none}
 /* Motion. html.m is set only when motion is allowed. .play = seen, .on = on screen now, .done = entrance finished. */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.2)}}
@@ -121,7 +121,20 @@ body:not(.editing) figcaption:not(:has(.ed:not(:empty))){display:none}body:not(.
 & .tail{transform-origin:96px 112px;animation:swish 2.8s ease-in-out calc(var(--i,0)*-1.3s) infinite}
 & [data-anim]:not(.on) :is(.bot,.eye,.screen,.steam,.dot,.ping,.ship,.star,.wheel,.body,.road,.lamp,.falls,.fret,.voice,.tail),& #crowd:not(.on) *{animation-play-state:paused}}
 @media print{.m *{animation:none!important;opacity:1!important}}
-footer{font:500 14px/1.5 var(--ui);color:var(--soft);border-top:1px solid var(--line);padding:24px max(5vw,16px) 110px}footer p{max-width:660px;margin:0 auto}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:clamp(26px,4.5vw,58px);font:700 16px/1.3 var(--ui)}
+.mast a{color:inherit;text-decoration:none;padding:8px 0}.mast a:hover{text-decoration:underline;text-decoration-thickness:2px}.mast a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header .mast .home{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}header .mast svg{width:22px;height:33px;flex:none;color:#1f86c4}.mast span{display:flex;gap:22px}
+header .date{font-size:15px;margin-top:-14px;opacity:.85}
+/* The site's standard footer, with its own type and this page's light and dark colors. */
+.site-footer{border-top:1px solid var(--line);padding:30px 0;margin-top:24px;font:300 16px/1.5 Helvetica,Arial,sans-serif;color:var(--ink);background:light-dark(#fdfdfd,var(--card))}
+.site-footer .wrap{max-width:860px;padding:0 30px;margin:0 auto;display:flow-root}
+.site-footer .footer-heading{font:300 18px/1.5 Helvetica,Arial,sans-serif;letter-spacing:-.5px;margin:0 0 15px;padding:0;border:0}
+.site-footer .column{float:left;margin-bottom:15px}.footer-col-1{width:calc(35% - 10px);margin-right:10px}.footer-col-2{width:calc(23.125% - 10px);margin-right:10px}.footer-col-3{width:41.875%}
+.site-footer ul{list-style:none;margin:0;padding:0}.site-footer li,.site-footer p{font-size:15px;letter-spacing:-.3px;color:light-dark(#6b6b6b,var(--soft));margin:0}
+.site-footer a{color:light-dark(#2a7ae2,#6cb2f5);text-decoration:none}.site-footer a:hover{text-decoration:underline}.site-footer li:has(>a:only-child:empty){display:none}
+.github-icon-svg,.twitter-icon-svg{display:inline-block;width:16px;height:16px;position:relative;top:3px}
+@media(max-width:750px){.footer-col-1{width:50%}.footer-col-2{width:calc(50% - 10px);margin-right:0}.site-footer .column.footer-col-3{width:auto;float:none;clear:both}}
+@media(max-width:600px){.site-footer .wrap{padding:0 16px}.site-footer .column{float:none;clear:both;width:auto;margin:0 0 15px}}
 </style><link rel="canonical" href="{{ page.url | prepend: site.url }}">
 <link href="/favicon.ico" rel="icon">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
@@ -137,7 +150,8 @@ footer{font:500 14px/1.5 var(--ui);color:var(--soft);border-top:1px solid var(--
 <symbol id="cat" viewBox="0 0 120 130"><path class="tail" d="M96 112c24-4 24-34 10-42" stroke="#e98a2f" stroke-width="11" fill="none" stroke-linecap="round"></path><path d="M24 124c-4-44 10-62 36-62s42 18 38 62z" fill="#ee9435"></path><path d="M44 124c-4-28 4-46 16-46s20 18 17 46z" fill="#fff8ec"></path><path d="M26 42 24 8l24 16h24L96 8l-2 34c2 24-14 38-34 38S24 66 26 42z" fill="#ee9435"></path><path d="M60 40c-8 0-20 14-18 24 3 10 10 15 18 15s16-5 18-15c2-10-10-24-18-24z" fill="#fff8ec"></path><path d="M53 24v12M60 22v14M67 24v12" stroke="#c9691a" stroke-width="4" stroke-linecap="round"></path><ellipse class="eye" cx="44" cy="48" rx="5" ry="6.5" fill="#1d1b26"></ellipse><ellipse class="eye" cx="76" cy="48" rx="5" ry="6.5" fill="#1d1b26"></ellipse><path d="M56 58h8l-4 5z" fill="#d8392b"></path><path d="M60 63c-1 6-8 6-10 2M60 63c1 6 8 6 10 2M36 60l-20-3M36 65l-19 4M84 60l20-3M84 65l19 4" stroke="#1d1b26" stroke-width="2" fill="none" stroke-linecap="round"></path></symbol>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="context-stroke"></path></marker>
 </defs></svg>
-<header><h1 data-e="">Too many robots</h1><p data-e="">Looking back on 2026</p>
+<header><div class="mast"><a class="home" href="/"><svg viewBox="0 0 80 120" aria-hidden="true"><use href="#bot"/></svg>{{ site.name }}</a><span><a href="/">Posts</a><a href="/about/">About</a></span></div>
+<h1 data-e="">Too many robots</h1><p data-e="">Looking back on 2026</p><p class="date">{{ page.date | date: "%b %-d, %Y" }}</p>
 <svg id="crowd" data-anim="crowd" viewBox="0 0 1300 560" role="img" aria-label="Fifty-two tin robots standing in rows, all facing one person who sits at a desk with a laptop."></svg></header>
 <nav aria-label="Sections"><a href="#i-am-an-engineer-again">An engineer again? Or am I?</a><a href="#a-million-lines">A million lines</a><a href="#what-i-read">What I read</a><a href="#money-that-isn-t-money">Money that isn’t money</a><a href="#the-embarrassing-part">The embarrassing part</a><a href="#my-moat">My moat, or, the end of the world we know</a><a href="#what-i-said-in-2016">What I said in 2016 and was I right?</a><a href="#the-good-part">The good part</a><a href="#next-year">2027</a></nav>
 <main><p class="open" data-e="">This was not a normal year.</p>
@@ -310,7 +324,7 @@ This year, what I hope to measure is the amount of time I claw back to connect w
 Happy 2027. Let’s hang out.</p>
 <p data-e=""></p>
 <p data-e="">(Footnote. Robots helped with this article. Obviously.)</p></main>
-<footer><p data-e=""></p></footer>
+{% include footer.html %}
 
 <div id="tip" hidden=""></div>
 <script>{
